@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aguardiente Amarillo Premium - DIDIQUÉ">
+    <title>Aguardiente Amarillo Premium - DIDIQUÉ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aboreto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar show">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="../images/didique_miniatura.png" alt="DIDIQUÉ" class="logo-miniatura">
+                <span>DIDIQUÉ</span>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Inicio</a>
+                <a href="nosotros.html" class="nav-link">Nosotros</a>
+                <a href="productos.html" class="nav-link">Productos</a>
+                <button id="contact-btn-nav" class="nav-link" style="background: none; border: none; cursor: pointer;">Contacto</button>
+            </div>
+            <div class="nav-icons">
+                <button id="cart-btn" class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="product-hero-detail">
+        <div class="product-detail-layout">
+            <div class="product-visual product-visual-gold">
+                <img src="../images/botella_5.png" alt="Aguardiente Didiqué" class="main-product-img">
+            </div>
+            
+            <div class="product-info-premium">
+                <span class="brand-tag">Premium Spirit</span>
+                <h1 class="product-title-detail glow-effect">Aguardiente Didiqué</h1>
+                <div class="product-price-premium">$45.000</div>
+                
+                <p class="product-desc-premium">
+                    Una obra maestra de la destilación artesanal. DIDIQUÉ recoge la esencia de las montañas de Boyacá, 
+                    transformando frutos seleccionados en un aguardiente de pureza excepcional, con notas anisadas 
+                    equilibradas y un final suave que rinde homenaje a la tradición campesina.
+                </p>
+
+                <div class="specs-grid-premium">
+                    <div class="spec-item-premium">
+                        <h4>Origen</h4>
+                        <p>Boyacá, Colombia</p>
+                    </div>
+                    <div class="spec-item-premium">
+                        <h4>Graduación</h4>
+                        <p>30% Alc. Vol.</p>
+                    </div>
+                    <div class="spec-item-premium">
+                        <h4>Volumen</h4>
+                        <p>750 ml</p>
+                    </div>
+                    <div class="spec-item-premium">
+                        <h4>Notas</h4>
+                        <p>Anís, Hierbas, Cristalino</p>
+                    </div>
+                </div>
+
+                <div class="action-area-premium">
+                    <div class="qty-selector-premium">
+                        <button class="qty-btn-premium" onclick="decreaseQtyDetail()">-</button>
+                        <input type="number" id="qty-input-detail" value="1" min="1" class="qty-input-premium">
+                        <button class="qty-btn-premium" onclick="increaseQtyDetail()">+</button>
+                    </div>
+                    <button class="btn-add-premium" onclick="addToCartDetail(1, 'Aguardiente Didiqué', 45000)">
+                        Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PROMO BAR -->
+    <div class="promo-bar-fixed">
+        <p>🚚 <span>¡ENVÍO GRATIS!</span> Por compras superiores a <strong>$80.000</strong></p>
+    </div>
+
+    <!-- CARRITO MODAL -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Carrito de Compras</h2>
+                <button class="close-btn" onclick="closeCart()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-cart">Tu carrito está vacío</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <strong>Total:</strong>
+                    <span id="cart-total">$0</span>
+                </div>
+                <button class="btn btn-primary" id="checkout-btn" onclick="checkout()">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONTACTO REDISEÑADO -->
+    <div id="contact-modal" class="modal modal-elegant hidden">
+        <div class="modal-content modal-content-elegant">
+            <button class="close-btn-elegant" onclick="closeContactModal()"><i class="fas fa-times"></i></button>
+            
+            <div class="contact-split">
+                <div class="contact-visual">
+                    <div class="contact-visual-overlay"></div>
+                    <img src="../images/fondo_4.png" alt="Contacto DIDIQUÉ" class="contact-visual-img">
+                    <div class="contact-visual-content">
+                        <h2 class="brand-title">DIDIQUÉ</h2>
+                        <p>Artesanía líquida que conecta historias.</p>
+                        <div class="contact-social-minimal">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-side">
+                    <div class="contact-header-elegant">
+                        <span class="contact-subtitle">Hablemos</span>
+                        <h2 class="contact-title">Contacto</h2>
+                    </div>
+                    
+                    <div class="contact-info-elegant">
+                        <div class="info-pill">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+57 311 281 4457</span>
+                        </div>
+                        <div class="info-pill">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@licoresdidique.com</span>
+                        </div>
+                    </div>
+
+                    <form class="contact-form-elegant" id="contactForm">
+                        <div class="form-group-elegant">
+                            <input type="text" id="contact-name" placeholder=" " required>
+                            <label for="contact-name">Nombre completo</label>
+                        </div>
+                        
+                        <div class="form-group-elegant">
+                            <input type="email" id="contact-email" placeholder=" " required>
+                            <label for="contact-email">Correo electrónico</label>
+                        </div>
+                        
+                        <div class="form-group-elegant">
+                            <textarea id="contact-message" placeholder=" " rows="4" required></textarea>
+                            <label for="contact-message">¿En qué podemos ayudarte?</label>
+                        </div>
+                        
+                        <button type="submit" class="btn-elegant-submit">
+                            <span>Enviar Mensaje</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/573112814457?text=Hola%20quiero%20informaci%C3%B3n%20para%20comprar%20licores" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre Nosotros</h3>
+                <p>DIDIQUÉ es tu tienda de confianza para licores premium de la más alta calidad.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/licoresdidique/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://web.facebook.com/licoresdidique" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://wa.me/573112814457?text=Hola%20quiero%20informaci%C3%B3n%20para%20comprar%20licores" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 DIDIQUÉ Licores. Todos los derechos reservados.</p>
+            <p>⚠️ Venta solo para mayores de edad. Beber con responsabilidad.</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>

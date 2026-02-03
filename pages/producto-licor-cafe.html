@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Licor de Café Gourmet - DIDIQUÉ">
+    <title>Licor de Café Gourmet - DIDIQUÉ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aboreto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- MODAL DE VERIFICACIÓN DE EDAD -->
+    <div id="age-modal" class="age-modal">
+        <div class="age-modal-content">
+            <div class="age-modal-header">
+                <i class="fas fa-wine-glass-alt"></i>
+                <h2>Verificación de Edad</h2>
+            </div>
+            <div class="age-modal-body">
+                <p>Para acceder a esta tienda, debes confirmar que tienes <strong>18 años o más</strong>.</p>
+                <p class="age-warning">Este sitio contiene productos alcohólicos destinados solo para mayores de edad.</p>
+            </div>
+            <div class="age-modal-footer">
+                <button id="btn-accept-age" class="btn btn-primary">Sí, tengo 18 años o más</button>
+                <button id="btn-reject-age" class="btn btn-secondary">No, soy menor de edad</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONTACTO REDISEÑADO -->
+    <div id="contact-modal" class="modal modal-elegant hidden">
+        <div class="modal-content modal-content-elegant">
+            <button class="close-btn-elegant" onclick="closeContactModal()"><i class="fas fa-times"></i></button>
+            
+            <div class="contact-split">
+                <div class="contact-visual">
+                    <div class="contact-visual-overlay"></div>
+                    <img src="../images/fondo_4.png" alt="Contacto DIDIQUÉ" class="contact-visual-img">
+                    <div class="contact-visual-content">
+                        <h2 class="brand-title">DIDIQUÉ</h2>
+                        <p>Artesanía líquida que conecta historias.</p>
+                        <div class="contact-social-minimal">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-side">
+                    <div class="contact-header-elegant">
+                        <span class="contact-subtitle">Hablemos</span>
+                        <h2 class="contact-title">Contacto</h2>
+                    </div>
+                    
+                    <div class="contact-info-elegant">
+                        <div class="info-pill">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+57 311 281 4457</span>
+                        </div>
+                        <div class="info-pill">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@licoresdidique.com</span>
+                        </div>
+                    </div>
+
+                    <form class="contact-form-elegant" id="contactForm">
+                        <div class="form-group-elegant">
+                            <input type="text" id="contact-name" placeholder=" " required>
+                            <label for="contact-name">Nombre completo</label>
+                        </div>
+                        
+                        <div class="form-group-elegant">
+                            <input type="email" id="contact-email" placeholder=" " required>
+                            <label for="contact-email">Correo electrónico</label>
+                        </div>
+                        
+                        <div class="form-group-elegant">
+                            <textarea id="contact-message" placeholder=" " rows="4" required></textarea>
+                            <label for="contact-message">¿En qué podemos ayudarte?</label>
+                        </div>
+                        
+                        <button type="submit" class="btn-elegant-submit">
+                            <span>Enviar Mensaje</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar show">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="../images/didique_miniatura.png" alt="DIDIQUÉ" class="logo-miniatura">
+                <span>DIDIQUÉ</span>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Inicio</a>
+                <a href="nosotros.html" class="nav-link">Nosotros</a>
+                <a href="productos.html" class="nav-link">Productos</a>
+                <button id="contact-btn-nav" class="nav-link" style="background: none; border: none; cursor: pointer;">Contacto</button>
+            </div>
+            <div class="nav-icons">
+                <button id="cart-btn" class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BARRA DE BÚSQUEDA -->
+    <div id="search-bar" class="search-bar hidden">
+        <input type="text" placeholder="Buscar productos..." id="search-input">
+        <button onclick="closeSearch()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="../index.html">Inicio</a>
+        <span>/</span>
+        <span>Licor de Café Gourmet</span>
+    </div>
+
+    <!-- DETALLE DEL PRODUCTO -->
+    <div class="product-detail">
+        <div class="product-detail-container">
+            <div class="product-image-section">
+                <div class="product-image-main">
+                    <div class="product-emoji">☕</div>
+                </div>
+                <div class="product-images-thumb">
+                    <div class="thumb active" onclick="changeImage(this)">☕</div>
+                </div>
+            </div>
+
+            <div class="product-info-section">
+                <div class="product-header">
+                    <h1>Licor de Café Gourmet</h1>
+                </div>
+
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span>(180 reseñas)</span>
+                </div>
+
+                <div class="product-price-section">
+                    <div class="price">$380</div>
+                    <div class="availability in-stock">
+                        <i class="fas fa-check-circle"></i>
+                        En Stock
+                    </div>
+                </div>
+
+                <div class="quick-details">
+                    <div class="detail-item">
+                        <span class="label">Tipo</span>
+                        <span class="value">Licor Artesanal</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Base</span>
+                        <span class="value">Café Gourmet</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Grado Alcohólico</span>
+                        <span class="value">20%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Volumen</span>
+                        <span class="value">500 ml</span>
+                    </div>
+                </div>
+
+                <div class="product-description">
+                    <h3>Descripción</h3>
+                    <p>Nuestro Licor de Café Gourmet es una creación artesanal elaborada con granos de café seleccionados de las mejores regiones cafetaleras. Perfectamente equilibrado, combina la intensidad del café con notas suaves y aromáticas. Ideal para disfrutar solo, en cócteles o como digestivo después de una comida.</p>
+                </div>
+
+                <div class="tasting-notes">
+                    <h3>Notas de Cata</h3>
+                    <div class="notes-grid">
+                        <div class="note">
+                            <i class="fas fa-leaf"></i>
+                            <div>
+                                <strong>Aroma</strong>
+                                <p>Café tostado, chocolate, vainilla</p>
+                            </div>
+                        </div>
+                        <div class="note">
+                            <i class="fas fa-palette"></i>
+                            <div>
+                                <strong>Color</strong>
+                                <p>Marrón oscuro intenso</p>
+                            </div>
+                        </div>
+                        <div class="note">
+                            <i class="fas fa-mouth"></i>
+                            <div>
+                                <strong>Sabor</strong>
+                                <p>Intenso a café con notas dulces</p>
+                            </div>
+                        </div>
+                        <div class="note">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>Finish</strong>
+                                <p>Suave y persistente</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <button class="qty-btn" onclick="decreaseQty()">-</button>
+                        <input type="number" id="qty-input" value="1" min="1" class="quantity-selector">
+                        <button class="qty-btn" onclick="increaseQty()">+</button>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="addToCartDetail(3, 'Licor de Café Gourmet', 380)">
+                        <i class="fas fa-shopping-cart"></i> Agregar al Carrito
+                    </button>
+                </div>
+
+                <div class="product-additional">
+                    <div class="info-box">
+                        <i class="fas fa-truck"></i>
+                        <p><strong>Envío Gratis</strong> en compras mayores a $100</p>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-undo"></i>
+                        <p><strong>Devolución Garantizada</strong> en 30 días</p>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-lock"></i>
+                        <p><strong>Compra Segura</strong> con encriptación SSL</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRITO MODAL -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Carrito de Compras</h2>
+                <button class="close-btn" onclick="closeCart()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-cart">Tu carrito está vacío</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <strong>Total:</strong>
+                    <span id="cart-total">$0</span>
+                </div>
+                <button class="btn btn-primary" id="checkout-btn" onclick="checkout()">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/573112814457?text=Hola%20quiero%20informaci%C3%B3n%20para%20comprar%20licores" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre Nosotros</h3>
+                <p>DIDIQUÉ es tu tienda de confianza para licores premium de la más alta calidad.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/licoresdidique/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://web.facebook.com/licoresdidique" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://wa.me/573112814457?text=Hola%20quiero%20informaci%C3%B3n%20para%20comprar%20licores" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 DIDIQUÉ Licores. Todos los derechos reservados.</p>
+            <p>⚠️ Venta solo para mayores de edad. Beber con responsabilidad.</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "nombre": "Aguardiente Didiqué",
+        "categoria": "Aguardiente",
+        "precio": 45000,
+        "descripcion": "Tradición campesina y saber ancestral. Elaborado con los mejores frutos de la tierra colombiana.",
+        "rating": 5,
+        "imagen": "../images/botella_1.png",
+        "url": "producto-aguardiente.html",
+        "origen": "Boyacá, Colombia",
+        "alcohol": "29%"
+    },
+    {
+        "id": 2,
+        "nombre": "Ron Didiqué Añejo",
+        "categoria": "Ron",
+        "precio": 70000,
+        "descripcion": "Sabor robusto y complejo, envejecido con maestría para paladares exigentes.",
+        "rating": 5,
+        "imagen": "../images/ron_1.png",
+        "url": "producto-ron.html",
+        "origen": "Colombia",
+        "alcohol": "40%"
+    }
+]
